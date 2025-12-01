@@ -2,16 +2,17 @@
 import React from "react";
 import { Banana, Briefcase, Palmtree, Lightbulb, Star, Target, Users } from "lucide-react";
 import type { ThemeMode } from "@/lib/theme";
-import { useLanguage } from "@/lib/context/language-context";
 import { useActiveSection } from "@/lib/hooks/use-active-section";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
+import type { I18nDictionary } from "@/lib/i18n";
 
 interface HeaderProps {
   themeMode: ThemeMode;
   onThemeModeChange: (mode: ThemeMode) => void;
   afterHero: boolean;
   onBorderUpdate?: (borderInfo: { left: number; width: number } | null) => void;
+  t: I18nDictionary;
 }
 
 export default function Header({
@@ -19,8 +20,8 @@ export default function Header({
   onThemeModeChange,
   afterHero,
   onBorderUpdate,
+  t,
 }: HeaderProps) {
-  const { t } = useLanguage();
   const activeSection = useActiveSection();
   const [menuOpen, setMenuOpen] = React.useState(false);
   const headerCopy = t.header;

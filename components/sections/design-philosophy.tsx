@@ -1,12 +1,11 @@
-"use client";
-import { useLanguage } from "@/lib/context/language-context";
 import SectionHeading from "@/components/ui/section-heading";
+import type { I18nDictionary } from "@/lib/i18n";
 
-type DesignPhilosophyProps = Record<string, never>;
+type DesignPhilosophyProps = {
+  t: I18nDictionary;
+};
 
-export default function DesignPhilosophy({}: DesignPhilosophyProps) {
-  const { t } = useLanguage();
-
+export default function DesignPhilosophy({ t }: DesignPhilosophyProps) {
   return (
     <>
       <SectionHeading id="philosophy-heading">{t.hero.philosophyTitle}</SectionHeading>

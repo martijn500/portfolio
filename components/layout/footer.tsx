@@ -1,9 +1,6 @@
-"use client";
-import { useLanguage } from "@/lib/context/language-context";
+import type { I18nDictionary } from "@/lib/i18n";
 
-export default function Footer() {
-  const { t } = useLanguage();
-
+export default function Footer({ t }: { t: I18nDictionary }) {
   return (
     <div className="py-10 text-sm text-accent-foreground mx-auto max-w-6xl px-5 md:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-3">
       <p>

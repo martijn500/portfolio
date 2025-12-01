@@ -1,16 +1,13 @@
-"use client";
-import { motion } from "framer-motion";
-import { FileText } from "lucide-react";
-import { useLanguage } from "@/lib/context/language-context";
-import { useFadeUp } from "@/lib/animations";
 import SectionHeading from "@/components/ui/section-heading";
 import { Badge } from "@/components/ui/badge";
+import type { I18nDictionary } from "@/lib/i18n";
+import WritingHeading from "./writing-heading";
 
-type CommunityProps = Record<string, never>;
+type CommunityProps = {
+  t: I18nDictionary;
+};
 
-export default function Community({}: CommunityProps) {
-  const { t } = useLanguage();
-
+export default function Community({ t }: CommunityProps) {
   return (
     <>
       <SectionHeading id="community-heading">{t.communityTitle}</SectionHeading>
@@ -29,18 +26,8 @@ export default function Community({}: CommunityProps) {
         </ul>
       </div>
 
-      <motion.div
-        {...useFadeUp()}
-        className="pt-10 md:pt-14 lg:pt-20 mb-6 flex items-center gap-3 mx-auto max-w-6xl px-5 md:px-8 lg:px-12"
-      >
-        <FileText className="h-6 w-6" aria-hidden="true" />
-        <h3
-          id="writing-heading"
-          className="text-2xl md:text-3xl font-semibold [font-family:var(--font-merriweather)]"
-        >
-          {t.writingTitle}
-        </h3>
-      </motion.div>
+      <WritingHeading title={t.writingTitle} />
+
       <div className="mx-auto max-w-6xl px-5 md:px-8 lg:px-12">
         {t.writing.map((w: { title: string; link: string; meta: string }, i: number) => (
           <div key={w.title}>

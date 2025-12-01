@@ -3,18 +3,18 @@ import React from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/lib/context/language-context";
 import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 import { useFadeUp } from "@/lib/animations";
 import type { HeroScrollDetail } from "@/lib/scroll-hero";
+import type { I18nDictionary } from "@/lib/i18n";
 
 type HeroProps = {
   workImage: React.ReactNode;
   lifeImage: React.ReactNode;
+  t: I18nDictionary;
 };
 
-export default function Hero({ workImage, lifeImage }: HeroProps) {
-  const { t } = useLanguage();
+export default function Hero({ workImage, lifeImage, t }: HeroProps) {
   const containerRef = React.useRef<HTMLDivElement>(null);
   const workRef = React.useRef<HTMLDivElement>(null);
   const lifeRef = React.useRef<HTMLDivElement>(null);

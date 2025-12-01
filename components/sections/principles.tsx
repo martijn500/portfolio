@@ -1,11 +1,8 @@
-"use client";
 import { Eye, Layers, Accessibility } from "lucide-react";
-import { useLanguage } from "@/lib/context/language-context";
 import SectionHeading from "@/components/ui/section-heading";
+import type { I18nDictionary } from "@/lib/i18n";
 
-export default function Principles() {
-  const { t } = useLanguage();
-
+export default function Principles({ t }: { t: I18nDictionary }) {
   // Icon mapping for principles
   const iconMap = {
     Eye,

@@ -1,20 +1,21 @@
 "use client";
 import React, { useState, useRef, createRef, useMemo, useLayoutEffect } from "react";
 import dynamic from "next/dynamic";
-import { useLanguage } from "@/lib/context/language-context";
 import SectionHeading from "@/components/ui/section-heading";
 import type { ImageItem } from "@/components/ui/lightbox";
 import FeaturedCase from "@/components/sections/work/featured-case";
 import OtherCases from "@/components/sections/work/other-cases";
+import type { I18nDictionary } from "@/lib/i18n";
 
 const Lightbox = dynamic(() => import("@/components/ui/lightbox"), {
   ssr: false,
 });
 
-type WorkProps = Record<string, never>;
+type WorkProps = {
+  t: I18nDictionary;
+};
 
-const Work: React.FC<WorkProps> = () => {
-  const { t } = useLanguage();
+const Work: React.FC<WorkProps> = ({ t }) => {
   const featured = (t as any).cases?.[0];
   const otherCases = (t as any).cases?.slice(1) ?? [];
   const [lightboxOpen, setLightboxOpen] = useState(false);
