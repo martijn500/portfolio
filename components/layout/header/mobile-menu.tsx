@@ -36,6 +36,7 @@ export function MobileMenu({
           aria-label={headerCopy.menu.aria}
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
+          suppressHydrationWarning
         >
           <Menu className="w-5 h-5 text-foreground" aria-hidden="true" />
         </IconButton>
@@ -46,6 +47,7 @@ export function MobileMenu({
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
           title={headerCopy.settings.label}
+          suppressHydrationWarning
         >
           <Settings className="w-5 h-5 text-foreground" aria-hidden="true" />
         </IconButton>
