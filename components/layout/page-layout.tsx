@@ -1,28 +1,19 @@
 "use client";
 import React from "react";
-import dynamic from "next/dynamic";
-import Hero from "@/components/sections/hero";
-
-const Work = dynamic(() => import("@/components/sections/work/work"));
-const DesignPhilosophy = dynamic(() => import("@/components/sections/design-philosophy"));
-const Community = dynamic(() => import("@/components/sections/community"));
-const Principles = dynamic(() => import("@/components/sections/principles"));
 import Header from "@/components/layout/header";
-import Footer from "@/components/layout/footer";
-import DecorativeStripes from "@/components/common/decorative-stripes";
-import { useLanguage } from "@/lib/context/language-context";
 import type { ThemeMode } from "@/lib/theme";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
+import type { I18nDictionary } from "@/lib/i18n";
 
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
 
 type PageLayoutProps = {
-  heroWorkImage: React.ReactNode;
-  heroLifeImage: React.ReactNode;
+  children: React.ReactNode;
+  t: I18nDictionary;
 };
 
-export default function PageLayout({ heroWorkImage, heroLifeImage }: PageLayoutProps) {
+export default function PageLayout({ children, t }: PageLayoutProps) {
   const [themeMode, setThemeMode] = React.useState<ThemeMode>("system");
   const [isDark, setIsDark] = React.useState(false);
   const [isThemeResolved, setIsThemeResolved] = React.useState(false);
@@ -31,7 +22,6 @@ export default function PageLayout({ heroWorkImage, heroLifeImage }: PageLayoutP
     left: number;
     width: number;
   } | null>(null);
-  const { t } = useLanguage();
 
   useIsomorphicLayoutEffect(() => {
     if (typeof window === "undefined") {
@@ -82,17 +72,6 @@ export default function PageLayout({ heroWorkImage, heroLifeImage }: PageLayoutP
     };
   }, [themeMode]);
 
-  useIsomorphicLayoutEffect(() => {
-    if (typeof document === "undefined") {
-      return;
-    }
-
-    const root = document.documentElement;
-    root.classList.toggle("dark", isDark);
-    root.classList.add("theme-ready");
-    root.dataset.theme = themeMode;
-  }, [isDark, themeMode, isThemeResolved]);
-
   React.useEffect(() => {
     if (typeof window === "undefined") {
       return;
@@ -108,6 +87,17 @@ export default function PageLayout({ heroWorkImage, heroLifeImage }: PageLayoutP
       // localStorage might be unavailable (e.g., private mode); ignore.
     }
   }, [themeMode]);
+
+  useIsomorphicLayoutEffect(() => {
+    if (typeof document === "undefined" || !isThemeResolved) {
+      return;
+    }
+
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDark);
+    root.classList.add("theme-ready");
+    root.dataset.theme = themeMode;
+  }, [isDark, themeMode, isThemeResolved]);
 
   React.useEffect(() => {
     if (typeof window === "undefined") {
@@ -185,6 +175,7 @@ export default function PageLayout({ heroWorkImage, heroLifeImage }: PageLayoutP
           onThemeModeChange={setThemeMode}
           afterHero={showHeaderBorder}
           onBorderUpdate={setActiveBorderInfo}
+          t={t}
         />
 
         {/* Bottom border with gap for active nav item */}
@@ -214,55 +205,7 @@ export default function PageLayout({ heroWorkImage, heroLifeImage }: PageLayoutP
         )}
       </header>
 
-      <main id="main-content">
-        <section
-          id="hero"
-          className="border-b-8 border-foreground dark:border-foreground/30 bg-card lg:px-12 lg:pb-12"
-          aria-labelledby="hero-heading"
-        >
-          <Hero workImage={heroWorkImage} lifeImage={heroLifeImage} />
-        </section>
-
-        <section id="philosophy" aria-labelledby="philosophy-heading">
-          <DecorativeStripes />
-          <div className="py-10 sm:py-14 lg:py-20">
-            <DesignPhilosophy />
-          </div>
-          <DecorativeStripes />
-        </section>
-
-        <section
-          id="featured"
-          className="pt-10 md:pt-14 lg:pt-20 border-t-8 border-b-8 border-foreground dark:border-foreground/30 bg-background"
-          aria-labelledby="work-heading"
-        >
-          <Work />
-        </section>
-
-        <section id="principles" aria-labelledby="principles-heading">
-          <DecorativeStripes />
-          <div className="py-10 sm:py-14 lg:py-20">
-            <Principles />
-          </div>
-          <DecorativeStripes />
-        </section>
-
-        <section
-          id="community"
-          className="py-10 md:py-14 lg:py-20 border-t-8 border-foreground dark:border-foreground/30 bg-background"
-          aria-labelledby="community-heading"
-        >
-          <Community />
-        </section>
-
-        {/* Writing moved into Community section; no separate section needed */}
-      </main>
-      <footer
-        className="bg-card border-t-8 border-foreground dark:border-foreground/30"
-        role="contentinfo"
-      >
-        <Footer />
-      </footer>
+      <main id="main-content">{children}</main>
     </div>
   );
 }
