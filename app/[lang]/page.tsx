@@ -77,7 +77,6 @@ export default async function Page({ params }: Props) {
         <section
           id="hero"
           className="border-b-8 border-foreground dark:border-foreground/30 bg-card lg:px-12 lg:pb-12"
-          aria-labelledby="hero-heading"
         >
           <Hero
             t={t}

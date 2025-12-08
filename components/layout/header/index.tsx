@@ -41,16 +41,18 @@ export default function Header({
       role="navigation"
       aria-label={headerCopy.mainNavigation}
     >
-      <a
-        href="#"
-        className="h-full flex items-center gap-2 font-semibold"
-        aria-label={`${t.profile.name} - Home`}
-      >
-        <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Banana className="h-4 w-4" />
-        </span>
-        <span>{t.profile.name}</span>
-      </a>
+      <h1 className="h-full flex items-center">
+        <a
+          href="#"
+          className="flex items-center gap-2 font-semibold"
+          aria-label={`${t.profile.name} - Home`}
+        >
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+            <Banana className="h-4 w-4" />
+          </span>
+          <span>{t.profile.name}</span>
+        </a>
+      </h1>
 
       <DesktopNav
         sections={sections}
