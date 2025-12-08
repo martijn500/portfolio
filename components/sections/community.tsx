@@ -35,7 +35,6 @@ export default function Community({ t }: CommunityProps) {
               href={w.link}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${w.title} (${t.openInNewTab})`}
               className="group block py-6 lg:rounded-full hover:bg-muted/60 transition-colors -mx-5 md:-mx-8 lg:-mx-12 px-5 md:px-8 lg:px-12"
             >
               <div className="flex flex-col gap-3">
@@ -65,6 +64,7 @@ export default function Community({ t }: CommunityProps) {
                   </svg>
                 </p>
               </div>
+              <span className="sr-only"> ({t.openInNewTab})</span>
             </a>
             {i !== t.writing.length - 1 && <hr className="border-t border-border mx-0" />}
           </div>

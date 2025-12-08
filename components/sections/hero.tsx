@@ -136,11 +136,6 @@ export default function Hero({ workImage, lifeImage, t }: HeroProps) {
 
   return (
     <div className="w-full" data-hero-root>
-      {/* Main page heading for accessibility */}
-      <h1 className="sr-only">
-        {t.profile.name} - {t.profile.role}
-      </h1>
-
       {/* Anchor for about-work navigation */}
       <div id="about-work" className="sr-only" aria-hidden="true"></div>
 

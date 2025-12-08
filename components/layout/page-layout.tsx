@@ -205,6 +205,11 @@ export default function PageLayout({ children, t }: PageLayoutProps) {
         )}
       </header>
 
+      {/* Main page heading for accessibility */}
+      <h1 id="hero-heading" className="sr-only">
+        {t.profile.role}
+      </h1>
+
       <main id="main-content">{children}</main>
     </div>
   );
