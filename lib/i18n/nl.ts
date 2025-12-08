@@ -137,15 +137,15 @@ zodat oplossingen goed werken voor zowel gebruikers als developmentteams.",
       images: [
         {
           src: "/bmwgroup-1.png",
-          alt: "BMW Group Design System - Storybook documentatie van de componentbibliotheek met design tokens en componenten",
+          alt: "Storybook documentatie van de componentbibliotheek met design tokens en componenten",
         },
         {
           src: "/bmwgroup-2.png",
-          alt: "BMW Group Design System - Figma prototype gebruikmakend van Design System",
+          alt: "Figma prototype gebruikmakend van Design System",
         },
         {
           src: "/bmwgroup-3.png",
-          alt: "BMW Group Design System - Token architectuur overzicht met kleur, typografie en spacing tokens",
+          alt: "Token architectuur overzicht met kleur, typografie en spacing tokens",
         },
       ],
       imageCaption:
@@ -175,7 +175,7 @@ zodat oplossingen goed werken voor zowel gebruikers als developmentteams.",
       images: [
         {
           src: "/alphabet-1.png",
-          alt: "Alphabet Design System - component overzicht en typografische richtlijnen",
+          alt: "Component overzicht en typografische richtlijnen",
         },
       ],
       summary:
@@ -195,7 +195,7 @@ zodat oplossingen goed werken voor zowel gebruikers als developmentteams.",
       images: [
         {
           src: "/signify.png",
-          alt: "Signify InterAct Platform - dashboard en slimme verlichting integraties",
+          alt: "Dashboard met energiebesparingsgegevens van slimme verlichting integraties",
         },
       ],
       summary:
@@ -216,7 +216,7 @@ zodat oplossingen goed werken voor zowel gebruikers als developmentteams.",
       images: [
         {
           src: "/ing.png",
-          alt: "ING Mobile Services Portal - tablet portal interface voorbeelden",
+          alt: "Tablet portal interface voorbeelden",
         },
       ],
       summary:
@@ -287,8 +287,4 @@ zodat oplossingen goed werken voor zowel gebruikers als developmentteams.",
   readMore: "Lees Artikel",
   footerAllRights: "Alle rechten voorbehouden.",
   langToggle: "EN",
-  noscript: {
-    message:
-      "Deze site werkt het beste met JavaScript ingeschakeld — de inhoud blijft toegankelijk, maar sommige interactieve functies kunnen uitgeschakeld zijn.",
-  },
 };

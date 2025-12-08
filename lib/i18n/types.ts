@@ -97,9 +97,6 @@ export type I18nDictionary = {
   readMore: string;
   footerAllRights: string;
   langToggle: string;
-  noscript: {
-    message: string;
-  };
 };
 
 export type LangKey = "en" | "nl";

@@ -55,7 +55,6 @@ export default async function RootLayout({
   const { lang } = await params;
   const validLang = (["en", "nl"] as const).includes(lang as any) ? (lang as LangKey) : "en";
   const dictionary = i18n[validLang];
-  const noscriptMsg = dictionary.noscript.message;
 
   return (
     // Keep theme and script logic on <html>, but attach the *variable* classes
@@ -78,11 +77,6 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen bg-background text-foreground">
         <LanguageProvider lang={validLang} dictionary={dictionary}>
-          <noscript>
-            <div className="bg-yellow-50 border border-yellow-200 text-yellow-800 p-3 text-center">
-              {noscriptMsg}
-            </div>
-          </noscript>
           {children}
         </LanguageProvider>
       </body>

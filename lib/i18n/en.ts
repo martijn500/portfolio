@@ -137,15 +137,15 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
       images: [
         {
           src: "/bmwgroup-1.png",
-          alt: "BMW Group Design System - Storybook documentation of the component library with design tokens and components",
+          alt: "Storybook documentation of the component library with design tokens and components",
         },
         {
           src: "/bmwgroup-2.png",
-          alt: "BMW Group Design System - Figma prototype utilizing Design System components",
+          alt: "Figma prototype utilizing Design System components",
         },
         {
           src: "/bmwgroup-3.png",
-          alt: "BMW Group Design System - Token architecture overview with color, typography and spacing tokens",
+          alt: "Token architecture overview with color, typography and spacing tokens",
         },
       ],
       imageCaption:
@@ -175,7 +175,7 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
       images: [
         {
           src: "/alphabet-1.png",
-          alt: "Alphabet Design System - component overview and typographic guidelines",
+          alt: "Component overview and typographic guidelines",
         },
       ],
       summary:
@@ -195,7 +195,7 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
       images: [
         {
           src: "/signify.png",
-          alt: "Signify InterAct Platform - dashboard and smart lighting integrations",
+          alt: "Dashboard showing energy savings of smart lighting integrations",
         },
       ],
       summary:
@@ -213,9 +213,7 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
       title: "ING Mobile Services Portal",
       startDate: "2013",
       endDate: "2015",
-      images: [
-        { src: "/ing.png", alt: "ING Mobile Services Portal - tablet portal interface examples" },
-      ],
+      images: [{ src: "/ing.png", alt: "Tablet portal interface examples" }],
       summary:
         "Tablet portal for on-site client assistance. Focus on clarity, speed, and compliance in a compact touch UI.",
       outcomes: [
@@ -283,8 +281,4 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
   readMore: "Read Article",
   footerAllRights: "All rights reserved.",
   langToggle: "NL",
-  noscript: {
-    message:
-      "This site works best with JavaScript enabled — the content remains available, but some interactive features might be disabled.",
-  },
 };
