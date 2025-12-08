@@ -9,7 +9,6 @@ import Work from "@/components/sections/work/work";
 import DesignPhilosophy from "@/components/sections/design-philosophy";
 import Community from "@/components/sections/community";
 import Principles from "@/components/sections/principles";
-import Footer from "@/components/layout/footer";
 import DecorativeStripes from "@/components/common/decorative-stripes";
 
 type Props = {
@@ -136,13 +135,6 @@ export default async function Page({ params }: Props) {
         >
           <Community t={t} />
         </section>
-
-        <footer
-          className="bg-card border-t-8 border-foreground dark:border-foreground/30"
-          role="contentinfo"
-        >
-          <Footer t={t} />
-        </footer>
       </PageLayout>
     </>
   );

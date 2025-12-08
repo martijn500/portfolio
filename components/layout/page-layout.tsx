@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Header from "@/components/layout/header";
+import Footer from "@/components/layout/footer";
 import type { ThemeMode } from "@/lib/theme";
 import { THEME_STORAGE_KEY } from "@/lib/theme";
 import type { I18nDictionary } from "@/lib/i18n";
@@ -206,6 +207,13 @@ export default function PageLayout({ children, t }: PageLayoutProps) {
       </header>
 
       <main id="main-content">{children}</main>
+
+      <footer
+        className="bg-card border-t-8 border-foreground dark:border-foreground/30"
+        role="contentinfo"
+      >
+        <Footer t={t} />
+      </footer>
     </div>
   );
 }
