@@ -5,7 +5,5 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const THEME_COLORS = {
-  lightBackground: "#f0fff6",
-  darkBackground: "#241305",
-} as const;
+/** Browser UI colour, same value as --color-paper in globals.css */
+export const PAPER_COLOR = "#ffc905";

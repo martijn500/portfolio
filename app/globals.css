@@ -1,179 +1,152 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:is(.dark *));
-
-/* Enhanced focus styles for WCAG 2.1 AA compliance */
-a:focus-visible,
-button:focus-visible,
-[role="menuitem"]:focus-visible {
-  outline: 3px solid var(--color-ring);
-  outline-offset: 2px;
-}
-
-/* WCAG 1.4.12 Text Spacing - Support user text spacing overrides */
-@supports (line-height: 1.5) {
-  * {
-    line-height: inherit !important;
-    letter-spacing: inherit !important;
-    word-spacing: inherit !important;
-  }
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+
+  /* Papercraft palette */
+  --color-paper: #ffc905;
+  --color-ink: #0c2e20;
+  --color-mat: #14603f;
+  --color-leaf: #8fd06a;
+
+  /* Roles used by the shared ui components */
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.94 0.03 160);
-  --foreground: oklch(42.849% 0.06388 56.884);
-  --card: oklch(98.645% 0.01962 160.074);
-  --card-foreground: oklch(14.646% 0.0279 67.877);
-  --popover: oklch(1 0 0);
-  --popover-foreground: var(--foreground);
-  --primary: oklch(0.835056 0.19018 80.596);
-  --primary-foreground: var(--foreground);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(14.646% 0.0279 67.877);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(14.646% 0.0279 67.877);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: lab(17.32% 9.35 15.24);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0.15 220);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: oklch(14.646% 0.0279 67.877);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(14.646% 0.0279 67.877);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-/* Provide a fallback mono font variable in case a dedicated mono font isn't loaded */
-:root {
-  --font-geist-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono", "Courier New",
-    monospace;
-}
-
-.dark {
-  --background: oklch(0.207 0.038 60);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(14.646% 0.0279 67.877);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(14.646% 0.0279 67.877);
-  --popover-foreground: oklch(0.985 0 0);
-  /* Using the same hue as light theme for testing consistency; adjust lightness/chroma later if needed */
-  --primary: oklch(0.835056 0.19018 80.596);
-  --primary-foreground: oklch(14.646% 0.0279 67.877);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(71.547% 0.00008 271.152);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.8 0.15 220);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(14.646% 0.0279 67.877);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --focus: #0c2e20;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply bg-background text-foreground;
-    /* Use Geist for the main body text. Fallback to system sans if variable isn't available. */
-    font-family:
-      var(--font-geist-sans),
-      system-ui,
-      -apple-system,
-      "Segoe UI",
-      Roboto,
-      "Helvetica Neue",
-      Arial,
-      sans-serif;
+    @apply bg-paper text-ink font-sans;
   }
   a,
   button {
     cursor: pointer;
   }
-
-  /* Apply Merriweather to headings using the variable set by next/font (if available)
-     Fallback to common serif stack to avoid layout shift when font isn't loaded. */
   h1,
   h2,
   h3 {
-    font-family: var(--font-merriweather), Georgia, "Times New Roman", serif;
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  /* Focus styles for WCAG 2.1 AA compliance */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  p.text-accent-foreground {
-    @apply font-bold;
+  .wrap {
+    @apply mx-auto max-w-[77.5rem] px-5 md:px-6;
+  }
+  .font-wide {
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+  }
+  .on-dark {
+    --focus: #ffffff;
+  }
+
+  /* Green cutting mat with a yellow grid. Set the colour with a bg-* utility. */
+  .cutting-mat {
+    --focus: #ffffff;
+    background-image:
+      linear-gradient(rgb(255 201 5 / 0.25) 2px, transparent 2px),
+      linear-gradient(90deg, rgb(255 201 5 / 0.25) 2px, transparent 2px),
+      linear-gradient(rgb(255 201 5 / 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 201 5 / 0.12) 1px, transparent 1px);
+    background-size:
+      160px 160px,
+      160px 160px,
+      32px 32px,
+      32px 32px;
+    background-position: center top;
+  }
+
+  /* Cut-out sheet, see components/common/paper-net.tsx */
+  .paper-net {
+    --focus: #0c2e20;
+    --tab-x: 1.125rem;
+    --tab-y: 2.25rem;
+    --slant: 1.75rem;
+    position: relative;
+    margin-inline: var(--tab-x);
+    color: var(--color-ink);
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.4));
+  }
+  .paper-face {
+    height: 100%;
+    outline: 2px dashed var(--color-ink);
+    outline-offset: -1px;
+  }
+  .paper-tab {
+    position: absolute;
+    background: #ffffff;
+  }
+  .paper-tab-top,
+  .paper-tab-bottom {
+    inset-inline: 0;
+    height: var(--tab-y);
+  }
+  .paper-tab-left,
+  .paper-tab-right {
+    inset-block: 0;
+    width: var(--tab-x);
+  }
+  .paper-tab-top {
+    bottom: 100%;
+    clip-path: polygon(var(--slant) 0, calc(100% - var(--slant)) 0, 100% 100%, 0 100%);
+  }
+  .paper-tab-bottom {
+    top: 100%;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, var(--slant) 100%);
+  }
+  .paper-tab-left {
+    right: 100%;
+    clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 calc(100% - var(--slant)));
+  }
+  .paper-tab-right {
+    left: 100%;
+    clip-path: polygon(0 0, 100% var(--slant), 100% calc(100% - var(--slant)), 0 100%);
+  }
+
+  /* Fold between two halves: above when stacked, on the left when side by side */
+  .fold-line,
+  .fold-line-top {
+    border-top: 2px dashed var(--color-ink);
+  }
+
+  .sunburst {
+    background: repeating-conic-gradient(#ff4a2a 0 9deg, #ff6638 9deg 18deg);
+  }
+
+  @media (width >= 48rem) {
+    .paper-net {
+      --tab-x: 2rem;
+    }
+    .fold-line {
+      border-top: 0;
+      border-left: 2px dashed var(--color-ink);
+    }
   }
 }
 
-/* Animation & motion control */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Respect prefers-reduced-motion for all animations */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -183,28 +156,5 @@ button:focus-visible,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Disable transitions until the theme is resolved to prevent first-paint flashes */
-html:not(.theme-ready) *,
-html:not(.theme-ready) *::before,
-html:not(.theme-ready) *::after {
-  transition-duration: 0s !important;
-  animation-duration: 0s !important;
-}
-
-/* Smooth theme transitions when toggling .dark */
-/* Use modest durations and avoid animating layout properties. Users who prefer reduced motion will not see the transitions. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-  html.theme-ready * {
-    transition:
-      background-color 260ms ease,
-      color 260ms ease,
-      border-color 260ms ease,
-      box-shadow 260ms ease;
   }
 }

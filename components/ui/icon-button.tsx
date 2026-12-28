@@ -12,7 +12,7 @@ export default function IconButton({ className, asChild = false, ...props }: Ico
     <Comp
       {...(props as any)}
       className={cn(
-        "rounded-md opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-none bg-transparent p-2",
+        "inline-flex size-11 items-center justify-center bg-transparent hover:bg-ink/10 transition-colors",
         className
       )}
     />

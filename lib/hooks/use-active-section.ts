@@ -1,71 +1,41 @@
 import { useEffect, useState } from "react";
 
-export function useActiveSection() {
+/** Returns the id of the section currently crossing the upper part of the viewport. */
+export function useActiveSection(ids: string[]) {
   const [activeSection, setActiveSection] = useState<string>("");
+  const key = ids.join(",");
 
   useEffect(() => {
-    let ticking = false;
+    const elements = key
+      .split(",")
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => element !== null);
+    let frame = 0;
 
-    // Cache elements
-    const heroContainer = document.querySelector(".lg\\:h-\\[200vh\\]");
-    const sections = [
-      { id: "philosophy", element: document.getElementById("philosophy") },
-      { id: "featured", element: document.getElementById("featured") },
-      { id: "principles", element: document.getElementById("principles") },
-      { id: "community", element: document.getElementById("community") },
-    ].filter((s) => s.element !== null);
-
-    const updateActiveSection = () => {
-      // Special handling for carousel sections
-      if (heroContainer) {
-        const rect = heroContainer.getBoundingClientRect();
-        const viewportHeight = window.innerHeight;
-
-        const scrollEnd = rect.height - viewportHeight;
-        const scrollProgress = Math.max(0, Math.min(1, -rect.top / scrollEnd));
-
-        if (rect.top <= viewportHeight * 0.3 && rect.bottom >= viewportHeight * 0.3) {
-          if (scrollProgress < 0.5) {
-            setActiveSection("about-work");
-            return;
-          } else {
-            setActiveSection("about-life");
-            return;
-          }
-        }
-      }
-
-      // Fallback for other sections
-      for (const section of sections) {
-        if (section.element) {
-          const rect = section.element.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.4 && rect.bottom >= window.innerHeight * 0.2) {
-            setActiveSection(section.id);
-            return;
-          }
-        }
-      }
+    const update = () => {
+      frame = 0;
+      const line = window.innerHeight * 0.35;
+      const current = elements.find((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.top <= line && rect.bottom > line;
+      });
+      setActiveSection(current?.id ?? "");
     };
 
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateActiveSection();
-          ticking = false;
-        });
-        ticking = true;
-      }
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    updateActiveSection();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
-  }, []);
+  }, [key]);
 
   return activeSection;
 }

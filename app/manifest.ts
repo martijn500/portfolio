@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { THEME_COLORS } from "@/lib/utils";
+import { PAPER_COLOR } from "@/lib/utils";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Portfolio van Martijn van der Wijst - Tech Lead UX met focus op design systems, accessibility en design tokens.",
     start_url: "/",
     display: "standalone",
-    background_color: THEME_COLORS.lightBackground,
-    theme_color: THEME_COLORS.lightBackground,
+    background_color: PAPER_COLOR,
+    theme_color: PAPER_COLOR,
     lang: "nl",
     icons: [
       {

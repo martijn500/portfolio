@@ -1,90 +1,64 @@
 "use client";
-import React, { useState, useRef, createRef, useMemo, useLayoutEffect } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import SectionHeading from "@/components/ui/section-heading";
 import type { ImageItem } from "@/components/ui/lightbox";
-import FeaturedCase from "@/components/sections/work/featured-case";
-import OtherCases from "@/components/sections/work/other-cases";
+import type { OpenLightbox } from "@/components/sections/work/case-image";
+import CaseNet from "@/components/sections/work/case-net";
+import ExternalLink from "@/components/common/external-link";
 import type { I18nDictionary } from "@/lib/i18n";
 
 const Lightbox = dynamic(() => import("@/components/ui/lightbox"), {
   ssr: false,
 });
 
-type WorkProps = {
-  t: I18nDictionary;
-};
+type LightboxState = { images: ImageItem[]; index: number; rects: DOMRect[] };
 
-const Work: React.FC<WorkProps> = ({ t }) => {
-  const featured = (t as any).cases?.[0];
-  const otherCases = (t as any).cases?.slice(1) ?? [];
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [lightboxImages, setLightboxImages] = useState<ImageItem[]>([]);
-  const [lightboxRects, setLightboxRects] = useState<(DOMRect | null)[]>([]);
-  const [lightboxThumbIndex, setLightboxThumbIndex] = useState(0);
-  const ref0 = useRef<HTMLDivElement | null>(null);
-  const ref1 = useRef<HTMLDivElement | null>(null);
-  const ref2 = useRef<HTMLDivElement | null>(null);
-  const featuredImgRefs = useMemo(() => [ref0, ref1, ref2], []);
-  const otherImgRefs = useMemo(
-    () => Array.from({ length: otherCases.length }, () => createRef<HTMLDivElement | null>()),
-    [otherCases.length]
-  );
+export default function Work({ t }: { t: I18nDictionary }) {
+  const [lightbox, setLightbox] = useState<LightboxState | null>(null);
 
-  const openLightbox = (
-    images: ImageItem[],
-    index: number,
-    thumbIndex: number,
-    imgRefs: React.RefObject<HTMLDivElement | null>[]
-  ) => {
-    // Compute rects directly from the provided refs so the lightbox mounts with the correct start rect for each image.
-    const rects = imgRefs.map((r) =>
-      r.current instanceof HTMLElement ? r.current.getBoundingClientRect() : null
-    );
-    setLightboxRects(rects);
-
-    setLightboxImages(images);
-    setLightboxIndex(index);
-    setLightboxThumbIndex(thumbIndex);
-    setLightboxOpen(true);
+  // The thumbnail positions let the lightbox grow out of, and shrink back into, each image
+  const openLightbox: OpenLightbox = (images, index, group) => {
+    const thumbnails = Array.from(group?.querySelectorAll("[data-case-image]") ?? []);
+    setLightbox({ images, index, rects: thumbnails.map((node) => node.getBoundingClientRect()) });
   };
 
-  useLayoutEffect(() => {
-    if (lightboxOpen) {
-      if (lightboxImages.length === featuredImgRefs.length) {
-        const rects = featuredImgRefs.map((r) =>
-          r.current instanceof HTMLElement ? r.current.getBoundingClientRect() : null
-        );
-        requestAnimationFrame(() => setLightboxRects(rects));
-      } else if (otherImgRefs.length > 0) {
-        const rect =
-          otherImgRefs[lightboxThumbIndex] &&
-          otherImgRefs[lightboxThumbIndex].current instanceof HTMLElement
-            ? otherImgRefs[lightboxThumbIndex].current.getBoundingClientRect()
-            : null;
-        requestAnimationFrame(() => setLightboxRects([rect]));
-      } else {
-        requestAnimationFrame(() => setLightboxRects([]));
-      }
-    }
-  }, [lightboxOpen, lightboxImages.length, featuredImgRefs, otherImgRefs, lightboxThumbIndex]);
-
   return (
-    <>
-      <SectionHeading id="work-heading">{t.workTitle}</SectionHeading>
-      <FeaturedCase case={featured} imgRefs={featuredImgRefs} openLightbox={openLightbox} />
-      <OtherCases cases={otherCases} imgRefs={otherImgRefs} openLightbox={openLightbox} />
-      {lightboxOpen && (
+    <div className="wrap pt-20 pb-24 md:pt-24 md:pb-32">
+      <SectionHeading id="work-heading" className="text-paper">
+        {t.workTitle}
+      </SectionHeading>
+      <p className="mt-5 text-xl leading-normal">
+        {t.workIntro.before}{" "}
+        <ExternalLink
+          href="https://www.divotion.com/"
+          newTabLabel={t.openInNewTab}
+          className="font-semibold underline underline-offset-4 hover:decoration-3"
+        >
+          {t.workIntro.link}
+        </ExternalLink>
+        {t.workIntro.after}
+      </p>
+      <div className="mt-20 grid md:grid-cols-2 gap-x-20 gap-y-24 has-[details[open]]:items-start">
+        {t.cases.map((item, index) => (
+          <CaseNet
+            key={item.id}
+            t={t}
+            case={item}
+            // Checkerboard of green and yellow sheets
+            faceClassName={index % 4 === 0 || index % 4 === 3 ? "bg-leaf" : "bg-paper"}
+            openLightbox={openLightbox}
+          />
+        ))}
+      </div>
+      {lightbox && (
         <Lightbox
-          images={lightboxImages}
-          initialIndex={lightboxIndex}
-          onClose={() => setLightboxOpen(false)}
-          thumbnailRects={lightboxRects}
+          images={lightbox.images}
+          initialIndex={lightbox.index}
+          onClose={() => setLightbox(null)}
+          thumbnailRects={lightbox.rects}
         />
       )}
-    </>
+    </div>
   );
-};
-
-export default Work;
+}

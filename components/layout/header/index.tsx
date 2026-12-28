@@ -1,76 +1,49 @@
 "use client";
 import React from "react";
-import { Banana, Briefcase, Palmtree, Lightbulb, Star, Target, Users } from "lucide-react";
-import type { ThemeMode } from "@/lib/theme";
 import { useActiveSection } from "@/lib/hooks/use-active-section";
+import { useLanguage } from "@/lib/context/language-context";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
-import type { I18nDictionary } from "@/lib/i18n";
+import { getNavSections } from "./navigation";
 
-interface HeaderProps {
-  themeMode: ThemeMode;
-  onThemeModeChange: (mode: ThemeMode) => void;
-  afterHero: boolean;
-  onBorderUpdate?: (borderInfo: { left: number; width: number } | null) => void;
-  t: I18nDictionary;
-}
-
-export default function Header({
-  themeMode,
-  onThemeModeChange,
-  afterHero,
-  onBorderUpdate,
-  t,
-}: HeaderProps) {
-  const activeSection = useActiveSection();
+export default function Header() {
+  const { lang, t } = useLanguage();
+  const sections = getNavSections(t);
+  const activeSection = useActiveSection(sections.map((section) => section.id));
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const headerCopy = t.header;
-
-  const sections = [
-    { id: "about-work", label: t.hero.aboutWorkTitle, icon: Briefcase },
-    { id: "about-life", label: t.hero.aboutLifeTitle, icon: Palmtree },
-    { id: "philosophy", label: t.hero.philosophyTitle, icon: Lightbulb },
-    { id: "featured", label: t.workTitle, icon: Star },
-    { id: "principles", label: t.principlesTitle, icon: Target },
-    { id: "community", label: t.communityTitle, icon: Users },
-  ];
+  const otherLang = lang === "nl" ? "en" : "nl";
 
   return (
     <nav
-      className="mx-auto max-w-6xl px-5 md:px-8 lg:px-12 flex h-16 items-center justify-between"
-      role="navigation"
-      aria-label={headerCopy.mainNavigation}
+      className="wrap flex h-16 items-center justify-between gap-6"
+      aria-label={t.header.mainNavigation}
     >
-      <h1 className="h-full flex items-center">
+      <a
+        href="#main-content"
+        className="py-2.5 font-semibold whitespace-nowrap"
+        aria-label={`${t.profile.name} - Home`}
+      >
+        {t.profile.name}
+      </a>
+
+      <div className="hidden lg:flex items-center gap-1 -mr-3">
+        <DesktopNav sections={sections} activeSection={activeSection} />
         <a
-          href="#"
-          className="flex items-center gap-2 font-semibold"
-          aria-label={`${t.profile.name} - Home`}
+          href={`/${otherLang}`}
+          lang={otherLang}
+          hrefLang={otherLang}
+          className="ml-3 border-l-2 border-dashed border-ink py-2.5 pl-6 pr-3 font-semibold decoration-3 underline-offset-8 hover:underline"
         >
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <Banana className="h-4 w-4" />
-          </span>
-          <span>{t.profile.name}</span>
+          {otherLang === "nl" ? "Nederlands" : "English"}
         </a>
-      </h1>
-
-      <DesktopNav
-        sections={sections}
-        activeSection={activeSection}
-        afterHero={afterHero}
-        onBorderUpdate={onBorderUpdate}
-      />
-
-      <div className="flex items-center gap-2 h-full">
-        <MobileMenu
-          menuOpen={menuOpen}
-          setMenuOpen={setMenuOpen}
-          activeSection={activeSection}
-          sections={sections}
-          themeMode={themeMode}
-          onThemeModeChange={onThemeModeChange}
-        />
       </div>
+
+      <MobileMenu
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        activeSection={activeSection}
+        sections={sections}
+      />
     </nav>
   );
 }

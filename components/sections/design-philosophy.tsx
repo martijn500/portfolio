@@ -1,18 +1,21 @@
 import SectionHeading from "@/components/ui/section-heading";
+import Principles from "@/components/sections/principles";
 import type { I18nDictionary } from "@/lib/i18n";
 
-type DesignPhilosophyProps = {
-  t: I18nDictionary;
-};
-
-export default function DesignPhilosophy({ t }: DesignPhilosophyProps) {
+export default function DesignPhilosophy({ t }: { t: I18nDictionary }) {
   return (
-    <>
-      <SectionHeading id="philosophy-heading">{t.hero.philosophyTitle}</SectionHeading>
-
-      <div className="mx-auto max-w-6xl px-5 md:px-8 lg:px-12 py-6 leading-relaxed">
-        <p className="text-2xl md:text-3xl">{t.hero.philosophyText}</p>
-      </div>
-    </>
+    <div className="wrap py-20 md:py-28">
+      <SectionHeading id="philosophy-heading">
+        {t.hero.philosophyHeading.map((line) => (
+          <span key={line} className="block">
+            {line}{" "}
+          </span>
+        ))}
+      </SectionHeading>
+      <p className="mt-8 max-w-[34em] text-xl md:text-2xl leading-normal font-medium text-pretty">
+        {t.hero.philosophyText}
+      </p>
+      <Principles t={t} />
+    </div>
   );
 }

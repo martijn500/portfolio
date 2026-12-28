@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import type { I18nDictionary } from "@/lib/i18n";
 
 export const size = {
   width: 1200,
@@ -7,112 +8,48 @@ export const size = {
 
 export const contentType = "image/png";
 
-export async function createImageResponse(t: any, baseUrl: string) {
-  // Require a baseUrl so this module stays Edge-safe and doesn't import Node-only modules.
-  // The app routes pass the request origin (see app/*/opengraph-image.png/route.ts).
-  let base64Image: string;
-
-  // Fetch the public asset and convert to base64 using Web APIs (works in Edge/runtime)
-  const res = await fetch(`${baseUrl}/martijn-portrait-work.png`);
-  const arrayBuffer = await res.arrayBuffer();
-  // convert ArrayBuffer -> base64 (works in edge / browser)
-  let binary = "";
-  const bytes = new Uint8Array(arrayBuffer);
-  const len = bytes.byteLength;
-  for (let i = 0; i < len; i++) binary += String.fromCharCode(bytes[i]);
-  // btoa is available in edge runtime; fallback to Buffer when available
-  base64Image =
-    typeof btoa === "function" ? btoa(binary) : Buffer.from(arrayBuffer).toString("base64");
-  const dataUrl = `data:image/png;base64,${base64Image}`;
+export async function createImageResponse(t: I18nDictionary, baseUrl: string) {
+  // Pass the image as bytes, so this module stays Edge-safe and doesn't import Node-only modules
+  const image = await fetch(`${baseUrl}/bouwplaat/og.jpg`).then((res) => res.arrayBuffer());
 
   return new ImageResponse(
     (
       <div
         style={{
-          height: "100%",
           width: "100%",
+          height: "100%",
           display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          backgroundColor: "#f0fff6",
-          padding: "60px",
-          fontFamily:
-            "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif",
+          backgroundColor: "#ffc905",
+          color: "#0c2e20",
         }}
       >
         <div
           style={{
             display: "flex",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            backgroundColor: "#d7eee1",
-            borderRadius: "24px",
-            padding: "60px",
-            width: "100%",
-            height: "100%",
-            boxShadow: "inset 0 0 40px rgba(0, 0, 0, 0.08)",
+            flexDirection: "column",
+            justifyContent: "center",
+            width: "692px",
+            paddingLeft: "64px",
+            borderRight: "4px dashed #0c2e20",
           }}
         >
-          {/* Left content: work heading, badges, CTA */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              maxWidth: "600px",
-            }}
-          >
-            {/* Work heading (single line) */}
+          {t.hero.headline.map((line) => (
             <div
-              style={{
-                fontSize: "48px",
-                fontWeight: 700,
-                lineHeight: 1.15,
-                color: "#6a462b",
-                marginBottom: "36px",
-                display: "flex",
-              }}
+              key={line}
+              style={{ display: "flex", fontSize: "118px", lineHeight: 1, letterSpacing: "-5px" }}
             >
-              {t.profile.role}
+              {line}
             </div>
-
-            {/* CTA Button (larger) */}
-            <div
-              style={{
-                display: "flex",
-                padding: "18px 40px",
-                backgroundColor: "#f37d07",
-                borderRadius: "10px",
-                fontSize: "28px",
-                fontWeight: 700,
-                color: "#ffffff",
-                alignSelf: "flex-start",
-                boxShadow:
-                  "0 8px 14px -4px rgba(0, 0, 0, 0.12), 0 4px 8px -4px rgba(0, 0, 0, 0.06)",
-              }}
-            >
-              {t.hero?.ctaWork ?? "View my work"}
-            </div>
+          ))}
+          <div style={{ display: "flex", fontSize: "34px", marginTop: "40px" }}>
+            {t.profile.name}
           </div>
-
-          {/* Right - Portrait image */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={dataUrl}
-            alt={t.profile.name}
-            width="450"
-            height="630"
-            style={{
-              objectFit: "contain",
-              objectPosition: "bottom",
-            }}
-          />
         </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={image as unknown as string} alt="" width="508" height="630" />
       </div>
     ),
-    {
-      ...size,
-    }
+    size
   );
 }
 

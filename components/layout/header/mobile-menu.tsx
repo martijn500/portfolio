@@ -1,37 +1,27 @@
 "use client";
 import React from "react";
-import { Menu, Settings } from "lucide-react";
+import { Menu } from "lucide-react";
 import IconButton from "@/components/ui/icon-button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/context/language-context";
-import type { ThemeMode } from "@/lib/theme";
-import { ThemeToggle } from "./theme-toggle";
+import type { NavSection } from "./navigation";
 import { LanguageSwitcher } from "./language-switcher";
 
 interface MobileMenuProps {
   menuOpen: boolean;
   setMenuOpen: (open: boolean) => void;
-  activeSection: string | null;
-  sections: Array<{ id: string; label: string; icon: React.ElementType }>;
-  themeMode: ThemeMode;
-  onThemeModeChange: (mode: ThemeMode) => void;
+  activeSection: string;
+  sections: NavSection[];
 }
 
-export function MobileMenu({
-  menuOpen,
-  setMenuOpen,
-  activeSection,
-  sections,
-  themeMode,
-  onThemeModeChange,
-}: MobileMenuProps) {
+export function MobileMenu({ menuOpen, setMenuOpen, activeSection, sections }: MobileMenuProps) {
   const { t } = useLanguage();
   const headerCopy = t.header;
 
   return (
     <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-      <SheetTrigger asChild className="md:hidden">
+      <SheetTrigger asChild className="lg:hidden">
         <IconButton
           aria-label={headerCopy.menu.aria}
           aria-haspopup="dialog"
@@ -41,33 +31,15 @@ export function MobileMenu({
           <Menu className="w-5 h-5 text-foreground" aria-hidden="true" />
         </IconButton>
       </SheetTrigger>
-      <SheetTrigger asChild className="hidden md:flex">
-        <IconButton
-          aria-label={headerCopy.settings.aria}
-          aria-haspopup="dialog"
-          aria-expanded={menuOpen}
-          title={headerCopy.settings.label}
-          suppressHydrationWarning
-        >
-          <Settings className="w-5 h-5 text-foreground" aria-hidden="true" />
-        </IconButton>
-      </SheetTrigger>
-      <SheetContent
-        side="right"
-        className="w-[300px] bg-background/70 backdrop-blur-md border-l border-border/60"
-      >
+      <SheetContent side="right" className="w-[300px] bg-paper border-l-3 border-dashed border-ink">
         <SheetHeader>
-          <SheetTitle className="md:hidden">{headerCopy.menu.label}</SheetTitle>
-          <SheetTitle className="hidden md:block">{headerCopy.settings.label}</SheetTitle>
+          <SheetTitle>{headerCopy.menu.label}</SheetTitle>
         </SheetHeader>
 
         <div className="flex flex-col gap-6 overflow-y-auto px-4 pb-4">
           {/* Navigation section - mobile only */}
-          <div className="md:hidden">
-            <h3
-              className="text-sm font-medium text-foreground/70 mb-3 font-sans"
-              id="navigation-section"
-            >
+          <div>
+            <h3 className="text-base font-semibold mb-3" id="navigation-section">
               {headerCopy.navigation.label}
             </h3>
             <nav
@@ -83,10 +55,10 @@ export function MobileMenu({
                     href={`#${section.id}`}
                     onClick={() => setMenuOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
+                      "flex items-center gap-3 px-3 py-3 text-base transition-colors",
                       activeSection === section.id
-                        ? "bg-primary text-primary-foreground font-medium"
-                        : "hover:bg-muted text-foreground"
+                        ? "bg-ink text-white font-medium"
+                        : "hover:bg-ink/10"
                     )}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -98,13 +70,10 @@ export function MobileMenu({
           </div>
 
           {/* Divider between navigation and settings on mobile */}
-          <div className="md:hidden border-t border-border/40" />
+          <div className="md:hidden border-t-2 border-dashed border-ink" />
 
           {/* Language section */}
           <LanguageSwitcher />
-
-          {/* Theme section */}
-          <ThemeToggle themeMode={themeMode} onThemeModeChange={onThemeModeChange} />
         </div>
       </SheetContent>
     </Sheet>

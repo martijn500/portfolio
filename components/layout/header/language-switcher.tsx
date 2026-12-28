@@ -29,7 +29,7 @@ export function LanguageSwitcher() {
 
   return (
     <div>
-      <h3 className="text-sm font-medium text-foreground/70 mb-3 font-sans" id="language-section">
+      <h3 className="text-base font-semibold mb-3" id="language-section">
         {headerCopy.languageToggle.label}
       </h3>
       <nav className="flex flex-col gap-2" role="navigation" aria-labelledby="language-section">
@@ -40,10 +40,8 @@ export function LanguageSwitcher() {
             lang={language.code}
             aria-current={lang === language.code ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
-              lang === language.code
-                ? "bg-primary text-primary-foreground font-medium"
-                : "hover:bg-muted text-foreground"
+              "flex items-center gap-3 px-3 py-3 text-base transition-colors",
+              lang === language.code ? "bg-ink text-white font-medium" : "hover:bg-ink/10"
             )}
             onClick={(e) => {
               if (lang === language.code) {

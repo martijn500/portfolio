@@ -1,33 +1,21 @@
 import React from "react";
-import { useActiveSection } from "@/lib/hooks/use-active-section";
 import { cn } from "@/lib/utils";
 
-interface NavLinkProps {
+type NavLinkProps = {
   href: string;
-  sectionId: string;
+  isActive: boolean;
   children: React.ReactNode;
-  "data-section"?: string;
-  onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void;
-  className?: string;
-}
+};
 
-export default function NavLink({ href, sectionId, children, className, ...props }: NavLinkProps) {
-  const activeSection = useActiveSection();
-  const isActive = activeSection === sectionId;
-
+export default function NavLink({ href, isActive, children }: NavLinkProps) {
   return (
     <a
       href={href}
+      aria-current={isActive ? "true" : undefined}
       className={cn(
-        "relative flex h-full items-center px-3 text-sm transition-colors",
-
-        // Swap active/inactive colors for top-of-screen navigation:
-        // active links should be muted, inactive links primary (inverse of previous behavior).
-        isActive ? "text-accent-foreground" : "text-foreground hover:text-accent-foreground",
-        className
+        "px-3 py-2.5 font-semibold decoration-3 underline-offset-8 hover:underline",
+        isActive && "underline"
       )}
-      role="menuitem"
-      {...props}
     >
       {children}
     </a>

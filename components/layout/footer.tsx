@@ -1,49 +1,51 @@
+import Image from "next/image";
+import ExternalLink from "@/components/common/external-link";
+import SectionHeading from "@/components/ui/section-heading";
 import type { I18nDictionary } from "@/lib/i18n";
 
 export default function Footer({ t }: { t: I18nDictionary }) {
+  const links = [
+    { title: t.studio.title, url: t.studio.url },
+    ...t.hero.workLinks.filter((link) => !link.url.startsWith("#")),
+    { title: t.hero.ctaDivotion, url: "https://www.divotion.com/" },
+  ];
+
   return (
-    <div className="py-10 text-sm text-accent-foreground mx-auto max-w-6xl px-5 md:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-3">
-      <p>
-        © {new Date().getFullYear()} {t.profile.name}. {t.footerAllRights}
-      </p>
-      <div className="flex items-center gap-4">
-        <a
-          href="https://www.figma.com/deck/ltOQAl9YHQeNbxipQIt2jD/portfolio"
-          className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${t.hero.ctaPortfolio} (${t.openInNewTab})`}
-        >
-          {t.hero.ctaPortfolio}
-        </a>
-        <a
-          href="https://www.linkedin.com/in/martijnvanderwijst/"
-          className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${t.hero.ctaLinkedin} (${t.openInNewTab})`}
-        >
-          {t.hero.ctaLinkedin}
-        </a>
-        <a
-          href="https://github.com/martijn500"
-          className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`GitHub (${t.openInNewTab})`}
-        >
-          GitHub
-        </a>
-        <a
-          href="https://www.divotion.com/"
-          className="hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${t.hero.ctaDivotion} (${t.openInNewTab})`}
-        >
-          {t.hero.ctaDivotion}
-        </a>
+    <div className="on-dark relative overflow-hidden bg-[#0a6b48] text-white md:min-h-[42vw] flex flex-col md:justify-end">
+      <Image
+        src="/bouwplaat/martijn-zwaait.webp"
+        alt={t.goodbye.alt}
+        fill
+        sizes="100vw"
+        className="hidden md:block object-cover object-right"
+      />
+      <div className="wrap relative w-full pt-14 md:pb-12">
+        <SectionHeading className="text-paper">{t.goodbye.title}</SectionHeading>
+        <ul className="mt-6 flex flex-wrap gap-x-7 font-semibold">
+          {links.map((link) => (
+            <li key={link.url}>
+              <ExternalLink
+                href={link.url}
+                newTabLabel={t.openInNewTab}
+                className="inline-block py-2.5 underline underline-offset-4 hover:decoration-3"
+              >
+                {link.title}
+              </ExternalLink>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2">
+          © {new Date().getFullYear()} {t.profile.name}. {t.footerAllRights}
+        </p>
       </div>
+      <Image
+        src="/bouwplaat/martijn-zwaait-mobiel.webp"
+        alt={t.goodbye.alt}
+        width={1200}
+        height={1490}
+        sizes="100vw"
+        className="md:hidden w-full mask-t-from-85% mask-t-to-100%"
+      />
     </div>
   );
 }

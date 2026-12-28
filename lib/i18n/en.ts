@@ -2,48 +2,20 @@ import type { I18nDictionary } from "./types";
 
 export const en: I18nDictionary = {
   seo: {
-    title: "Martijn van der Wijst - Tech Lead UX, Frontend & Design Systems",
+    title: "Martijn van der Wijst: designer and builder of apps and design systems",
     description:
-      "UX specialist with a frontend background. Design systems, tokens, accessibility, Figma ↔ Storybook, enterprise governance.",
+      "Tech Lead UX at Divotion, working on design systems for clients like BMW Group. Also makes apps and games at Studio Apekooi, such as Blunderbeest.",
     locale: "en_US",
   },
   profile: {
     name: "Martijn van der Wijst",
-    role: "Hi, I'm Martijn van der Wijst. Tech Lead UX, Frontend Architect spending a lot of time with Design Systems.",
-    summary:
-      "I'm a UX specialist with a background in frontend development. \
-I bridge the gap between design and technology, creating digital products that are inclusive, intuitive, and scalable. \
-My work combines research-driven decisions with a clear sense for simplicity and consistency, \
-making sure solutions work for users and development teams alike.",
-    skillsTitle: "Skills",
-    skills: [
-      "Design Systems",
-      "Design Tokens",
-      "Accessibility (WCAG)",
-      "Angular / Nx",
-      "Figma ↔ Storybook",
-      "DesignOps / Governance",
-      "Developer hand-off",
-      "Mentoring",
-    ],
+    role: "Tech Lead UX and frontend architect",
   },
   profileLife: {
-    role: "Proud father of two, futsal player and serial hobbyist.",
+    role: "Proud father of two, futsal player and serial hobbyist",
     summary:
-      "Outside of work, I enjoy time with my family, a game of futsal with friends (where the third half is just as important as the first two), or temporary hobbies like stargazing, sourdough baking and learning piano. \
-Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I tend to research everything thoroughly. Like vacations or a new kettle.",
-    skills: [
-      "Family Life",
-      "Watching Films",
-      "Cooking",
-      "Bread Baking",
-      "Futsal",
-      "Learning Piano",
-      "Stargazing",
-      "Snowboarding",
-      "Nature",
-      "Tuscany",
-    ],
+      "Outside work I am happiest with my family, or playing futsal with friends, where the drinks afterwards matter as much as the match. There is always a temporary hobby too, like stargazing, baking sourdough or learning the piano. \
+Cooking, snowboarding, festivals and movie nights are here to stay. And I research everything to death, whether it is a vacation or a new kettle.",
   },
   header: {
     mainNavigation: "Main navigation",
@@ -51,52 +23,31 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
     skipToNav: "Skip to navigation",
     close: "Close",
     currentPage: " (current page)",
-    selected: " (selected)",
     menu: {
       label: "Menu",
-      aria: "Open navigation and settings",
+      aria: "Open menu",
     },
     navigation: {
       label: "Navigation",
     },
-    settings: {
-      label: "Settings",
-      aria: "Open language and theme preferences",
-    },
     languageToggle: {
       label: "Language",
     },
-    themeToggle: {
-      label: "Theme",
-      options: {
-        light: {
-          label: "Light",
-          aria: "Switch to light theme",
-        },
-        system: {
-          label: "Auto",
-          aria: "Follow the system theme",
-        },
-        dark: {
-          label: "Dark",
-          aria: "Switch to dark theme",
-        },
-      },
-    },
   },
   hero: {
-    ctaPortfolio: "Portfolio",
-    ctaWork: "View my work",
+    headline: ["Designer", "& builder"],
+    intro:
+      "I am Tech Lead UX at Divotion, working on design systems for clients like BMW Group. On the side I dream up, design and build my own apps and games at Studio Apekooi.",
     ctaDivotion: "Divotion",
-    ctaLinkedin: "LinkedIn",
-    aboutWorkTitle: "Work life",
     aboutLifeTitle: "Free time",
+    flatAlt:
+      "Martijn as a flat papercraft sheet: head, shirt and arms with fold lines and glue tabs",
+    builtAlt:
+      "The same Martijn, now assembled from card, next to a half-open cardboard phone with a monkey on top",
+    lifePortraitAlt:
+      "Paper Martijn and his two children balancing on a gym bench, with a monkey hanging from a gym ring",
     workLinks: [
       { title: "View my work", url: "#featured" },
-      {
-        title: "Portfolio",
-        url: "https://www.figma.com/deck/ltOQAl9YHQeNbxipQIt2jD/portfolio",
-      },
       {
         title: "LinkedIn",
         url: "https://www.linkedin.com/in/martijnvanderwijst/",
@@ -116,95 +67,120 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
         url: "https://www.moviemeter.nl/user/12402",
       },
     ],
-    philosophyTitle: "Design Philosophy",
+    philosophyTitle: "Approach",
+    philosophyHeading: ["Order in", "complexity"],
     philosophyText:
-      "I turn complexity into clarity. My design brain thrives on making digital products feel effortless. Inclusive for everyone, intuitive to use, and strong enough under the hood to scale with ease.",
+      "A digital product should feel obvious to everyone who uses it. And under the hood it should be sturdy enough to grow.",
+  },
+  studio: {
+    navLabel: "My projects",
+    title: "Studio Apekooi",
+    intro: "My own studio for apps and games. Don't touch the floor. Everything else is allowed.",
+    story:
+      "Apekooi is what Dutch kids play when the gym is full of ropes and rings and nobody may touch the floor. At the studio I make apps and games by the same rules.",
+    visit: "Visit Studio Apekooi",
+    url: "https://studioapekooi.com",
+    game: {
+      title: "Blunderbeest",
+      lead: "The crude party game where your two cards come to life, read out loud and happening to one of your friends.",
+      scene: {
+        src: "/blunderbeest-2-en.webp",
+        alt: "Game scene: an airplane passenger next to a toddler behind a drum kit",
+      },
+      visit: "Visit Blunderbeest",
+      url: "https://blunderbeest.app",
+      status: "Coming soon to the App Store and Google Play",
+    },
+  },
+  goodbye: {
+    title: "See you",
+    alt: "The cardboard Martijn waves at you, with a waving monkey on one shoulder",
   },
   openInNewTab: "opens in new tab",
-  workTitle: "Work",
-  otherWorkTitle: "More work",
-  clientLabel: "Client",
-  challengeLabel: "Challenge",
-  roleLabel: "Role",
-  contributionsLabel: "Contributions",
+  workTitle: "Client work",
+  workIntro: {
+    before: "I do this work at",
+    link: "Divotion",
+    after: ", a bunch of craft-obsessed geeks.",
+  },
+  caseDetails: "My part and the results",
+  roleLabel: "My role",
+  contributionsLabel: "What I did",
   resultLabel: "Results",
   cases: [
     {
       id: "bmwgroup",
-      title: "Featured: Scaling with Design Tokens",
+      title: "Scaling with design tokens",
       startDate: "2022",
       endDate: "2025",
       images: [
         {
           src: "/bmwgroup-1.png",
-          alt: "Storybook documentation of the component library with design tokens and components",
+          alt: "Storybook documentation of the component library, with design tokens and components",
         },
         {
           src: "/bmwgroup-2.png",
-          alt: "Figma prototype utilizing Design System components",
+          alt: "Figma prototype made with the design system",
         },
         {
           src: "/bmwgroup-3.png",
-          alt: "Token architecture overview with color, typography and spacing tokens",
+          alt: "Overview of the token architecture, with tokens for color, typography and spacing",
         },
       ],
-      imageCaption:
-        "BMW Group Design System screenshots showcasing component library and implementation.",
       client: "BMW Group",
       summary:
-        "Evolve the design system with tokens to boost efficiency, maintain consistency, and support multiple brands.",
-      role: "Tech Lead UX: owned the UX roadmap, introduced accessibility standards, scaled the design system, coached teams, and represented design in product vision.",
+        "I used tokens to make the design system work for multiple brands. Teams work faster and their apps stay consistent.",
+      role: "As Tech Lead UX I owned the UX roadmap. I introduced accessibility standards, expanded the design system, coached teams and gave design a voice in the product vision.",
       bullets: [
-        "Token architecture (color, type, spacing, sizes, theming)",
-        "Figma ↔ Storybook sync + CI/CD publishing",
-        "Governance & change control across 15+ apps",
-        "Reusable components with clear variants & states",
+        "Token architecture for color, typography, spacing, sizes and themes",
+        "Figma and Storybook kept in sync and published automatically through CI/CD",
+        "Governance and change control for more than 15 apps",
+        "Reusable components with clear variants and states",
       ],
       outcomes: [
-        "Faster delivery via reusable components and tokens",
-        "Long-term alignment between UX, business, and development",
-        "Reduced inconsistencies across 15+ apps",
+        "Faster delivery by reusing components and tokens",
+        "Lasting alignment between UX, business and development",
+        "Fewer inconsistencies across more than 15 apps",
       ],
     },
     {
       id: "alphabet-v1",
-      client: "Alphabet",
+      client: "Alphabet (BMW Group)",
       title: "Alphabet Design System",
       startDate: "2020",
       endDate: "2022",
       images: [
         {
           src: "/alphabet-1.png",
-          alt: "Component overview and typographic guidelines",
+          alt: "Overview of components and typographic guidelines",
         },
       ],
       summary:
-        "Transition to the new corporate design. Established consistency in type, color, and components with a WCAG baseline.",
+        "Alphabet moved to a new corporate identity. I brought typography, color and components in line and made accessibility a fixed part of the design system.",
       outcomes: [
-        "Adoption of design principles across 15+ apps",
-        "WCAG 2.1 AA baseline",
-        "Faster feature delivery via reusable patterns",
+        "The same design principles in more than 15 apps",
+        "Designed to WCAG 2.1 AA",
+        "New features live sooner thanks to reusable patterns",
       ],
     },
     {
       id: "philips-lighting",
       client: "Signify / Philips Lighting",
-      title: "Signify InterAct Platform",
+      title: "Signify Interact",
       startDate: "2015",
       endDate: "2017",
       images: [
         {
           src: "/signify.png",
-          alt: "Dashboard showing energy savings of smart lighting integrations",
+          alt: "Dashboard showing the energy savings of smart lighting",
         },
       ],
       summary:
-        "Shaped UX architecture and reusable components for the InterAct smart lighting platform. Active role in design taskforce with focus on interaction design and usability testing.",
+        "I shaped the UX architecture and reusable components of Interact, the smart lighting platform. In the design task force I focused on interaction design and usability testing.",
       outcomes: [
-        "Reusable UI components for multi-application landscape",
-        "Scalable design patterns and interaction design",
-        "Active role in UI/UX Design Taskforce and usability testing",
-        "Bridge between user insights, UX guidelines, and technical implementation",
+        "Reusable UI components for multiple applications",
+        "Scalable design and interaction patterns",
+        "User insights and UX guidelines translated into working software",
       ],
     },
     {
@@ -213,49 +189,46 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
       title: "ING Mobile Services Portal",
       startDate: "2013",
       endDate: "2015",
-      images: [{ src: "/ing.png", alt: "Tablet portal interface examples" }],
+      images: [{ src: "/ing.png", alt: "Examples of the tablet portal" }],
       summary:
-        "Tablet portal for on-site client assistance. Focus on clarity, speed, and compliance in a compact touch UI.",
+        "A tablet portal that lets staff help customers on location. Everything had to be quick and easy to follow on a small touch screen, within the strict rules of a bank.",
       outcomes: [
-        "On-site account opening without desktop",
-        "Validated designs for large/small layouts",
-        "Higher efficiency and staff confidence",
+        "Opening an account on location, without a desktop",
+        "Easy to use on large and small screens",
+        "Staff work faster and with more confidence",
       ],
     },
   ],
-  principlesTitle: "Principles",
   principles: [
     {
       title: "Clarity over cleverness",
-      description: "Clear language and patterns that minimize cognitive load.",
-      icon: "Eye",
+      description: "Plain language and familiar patterns, so you never have to stop and think.",
     },
     {
       title: "System over pages",
-      description: "Think in tokens, components, and governance to stay scalable.",
-      icon: "Layers",
+      description:
+        "I think in tokens, components and clear agreements. That way it still holds together as it grows.",
     },
     {
       title: "Accessible by default",
       description:
-        "WCAG baseline; keyboard, contrast, semantics, and readability are non-negotiable.",
-      icon: "Accessibility",
+        "Everyone should be able to use it. So I look after keyboard access, contrast, semantics and readability from the start, following the WCAG guidelines.",
     },
   ],
-  communityTitle: "Community & Leadership",
+  communityTitle: "Community and sharing knowledge",
   communitySummary:
-    "Beyond my daily work, I'm actively involved in the frontend and UX community. I believe in knowledge sharing, mentorship, and helping others grow in our field. Below are some examples to demonstrate my involvement.",
+    "I like learning from others in my field and helping them get further. So I organize events, teach workshops and mentor juniors.",
   community: [
-    "Member of the Frontmania program committee and MC for the annual conference",
-    "Founder and lead of UX and Frontend communities",
-    "Organizer of internal and external events, meetups and hackathons at Divotion",
-    "Led client workshops and discovery sessions",
-    "Instructor of Angular and Vue workshops",
+    "Member of the Frontmania program committee and host of the annual conference",
+    "Founder and lead of UX and frontend communities",
+    "Organizer of events, meetups and hackathons at Divotion, internal and external",
+    "Facilitator of client workshops and discovery sessions",
+    "Teacher of workshops on Angular and Vue",
     "Organizer of Figma knowledge-sharing sessions",
-    "Speaker on UX & design systems at internal and community events",
-    "Mentor and founder of Divotion's junior traineeship program",
+    "Speaker on UX and design systems, in-house and at community events",
+    "Founder and mentor of Divotion's junior traineeship",
   ],
-  writingTitle: "Writing & Talks",
+  writingTitle: "Articles and cases",
   writing: [
     {
       title: "UX at Divotion",
@@ -269,16 +242,14 @@ Lasting hobbies include cooking, snowboarding, festivals and movie nights, and I
     },
     {
       title: "Route to the mobility of the future",
-      meta: "Featured",
+      meta: "Case",
       link: "https://www.divotion.com/cases/bmw-financial-services",
     },
     {
       title: "Platform for smart lighting",
-      meta: "Featured",
+      meta: "Case",
       link: "https://www.divotion.com/cases/philips-lighting",
     },
   ],
-  readMore: "Read Article",
   footerAllRights: "All rights reserved.",
-  langToggle: "NL",
 };

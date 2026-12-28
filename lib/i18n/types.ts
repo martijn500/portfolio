@@ -1,3 +1,16 @@
+export type CaseStudy = {
+  id: string;
+  title: string;
+  startDate: string;
+  endDate: string;
+  images: { src: string; alt: string }[];
+  client: string;
+  summary: string;
+  role?: string;
+  bullets?: string[];
+  outcomes: string[];
+};
+
 export type I18nDictionary = {
   seo: {
     title: string;
@@ -7,14 +20,10 @@ export type I18nDictionary = {
   profile: {
     name: string;
     role: string;
-    summary: string;
-    skillsTitle: string;
-    skills: string[];
   };
   profileLife: {
     role: string;
     summary: string;
-    skills: string[];
   };
   header: {
     mainNavigation: string;
@@ -22,7 +31,6 @@ export type I18nDictionary = {
     skipToNav: string;
     close: string;
     currentPage: string;
-    selected: string;
     menu: {
       label: string;
       aria: string;
@@ -30,60 +38,52 @@ export type I18nDictionary = {
     navigation: {
       label: string;
     };
-    settings: {
-      label: string;
-      aria: string;
-    };
     languageToggle: {
       label: string;
     };
-    themeToggle: {
-      label: string;
-      options: {
-        light: { label: string; aria: string };
-        system: { label: string; aria: string };
-        dark: { label: string; aria: string };
-      };
-    };
   };
   hero: {
-    ctaPortfolio: string;
-    ctaWork: string;
+    headline: string[];
+    intro: string;
     ctaDivotion: string;
-    ctaLinkedin: string;
-    aboutWorkTitle: string;
     aboutLifeTitle: string;
     workLinks: { title: string; url: string }[];
+    flatAlt: string;
+    builtAlt: string;
     lifeLinks: { title: string; url: string }[];
+    lifePortraitAlt: string;
     philosophyTitle: string;
+    philosophyHeading: string[];
     philosophyText: string;
   };
+  studio: {
+    navLabel: string;
+    title: string;
+    intro: string;
+    story: string;
+    visit: string;
+    url: string;
+    game: {
+      title: string;
+      lead: string;
+      scene: { src: string; alt: string };
+      visit: string;
+      url: string;
+      status: string;
+    };
+  };
+  goodbye: { title: string; alt: string };
   openInNewTab: string;
   workTitle: string;
-  otherWorkTitle: string;
-  clientLabel: string;
-  challengeLabel: string;
+  workIntro: { before: string; link: string; after: string };
+  caseDetails: string;
   roleLabel: string;
   contributionsLabel: string;
   resultLabel: string;
-  cases: {
-    id: string;
-    title: string;
-    startDate: string;
-    endDate: string;
-    images: { src: string; alt: string }[];
-    imageCaption?: string;
-    client: string;
-    summary: string;
-    role?: string;
-    bullets?: string[];
-    outcomes: string[];
-  }[];
-  principlesTitle: string;
+  cases: CaseStudy[];
   principles: {
     title: string;
     description: string;
-    icon: string;
   }[];
   communityTitle: string;
   communitySummary: string;
@@ -94,9 +94,7 @@ export type I18nDictionary = {
     meta: string;
     link: string;
   }[];
-  readMore: string;
   footerAllRights: string;
-  langToggle: string;
 };
 
 export type LangKey = "en" | "nl";
