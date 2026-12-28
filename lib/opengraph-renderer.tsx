@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import type { I18nDictionary } from "@/lib/i18n";
 
@@ -8,9 +10,9 @@ export const size = {
 
 export const contentType = "image/png";
 
-export async function createImageResponse(t: I18nDictionary, baseUrl: string) {
-  // Pass the image as bytes, so this module stays Edge-safe and doesn't import Node-only modules
-  const image = await fetch(`${baseUrl}/bouwplaat/og.jpg`).then((res) => res.arrayBuffer());
+export async function createImageResponse(t: I18nDictionary) {
+  const image = await readFile(join(process.cwd(), "public/bouwplaat/og.jpg"));
+  const src = `data:image/jpeg;base64,${image.toString("base64")}`;
 
   return new ImageResponse(
     (
@@ -46,7 +48,7 @@ export async function createImageResponse(t: I18nDictionary, baseUrl: string) {
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image as unknown as string} alt="" width="508" height="630" />
+        <img src={src} alt="" width="508" height="630" />
       </div>
     ),
     size
