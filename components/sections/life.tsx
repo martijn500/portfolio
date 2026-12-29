@@ -14,7 +14,7 @@ export default function Life({ t }: { t: I18nDictionary }) {
       <PaperNet className="mt-20" faceClassName="bg-paper grid md:grid-cols-2">
         <div className="relative aspect-square bg-leaf overflow-hidden">
           <Image
-            src="/bouwplaat/gezin-op-gymbank-sneakers.webp"
+            src="/bouwplaat/gezin-op-gymbank-airmax.webp"
             alt={t.hero.lifePortraitAlt}
             fill
             sizes="(min-width: 768px) 600px, 100vw"

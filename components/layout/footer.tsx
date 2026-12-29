@@ -13,7 +13,7 @@ export default function Footer({ t }: { t: I18nDictionary }) {
   return (
     <div className="on-dark relative overflow-hidden bg-[#0a6b48] text-white md:min-h-[42vw] flex flex-col md:justify-end">
       <Image
-        src="/bouwplaat/martijn-zwaait-sneakers.webp"
+        src="/bouwplaat/martijn-zwaait-airmax.webp"
         alt={t.goodbye.alt}
         fill
         sizes="100vw"
@@ -39,7 +39,7 @@ export default function Footer({ t }: { t: I18nDictionary }) {
         </p>
       </div>
       <Image
-        src="/bouwplaat/martijn-zwaait-mobiel-sneakers.webp"
+        src="/bouwplaat/martijn-zwaait-mobiel-airmax.webp"
         alt={t.goodbye.alt}
         width={1200}
         height={1490}
