@@ -27,7 +27,7 @@ export default function Hero({ t }: { t: I18nDictionary }) {
           <span className="block pt-5 pb-4 md:pt-8 md:pb-6">{builder}</span>
           <span className="relative block h-[100vw] md:h-[min(52vw,75vh)] md:min-h-[28rem] bg-[#f5bf24]">
             <Image
-              src="/bouwplaat/martijn-gebouwd.webp"
+              src="/bouwplaat/martijn-gebouwd-sneakers.webp"
               alt={t.hero.builtAlt}
               fill
               priority
