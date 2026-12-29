@@ -29,6 +29,9 @@ export const viewport: Viewport = {
   themeColor: PAPER_COLOR,
 };
 
+// Any other address is a 404 instead of a page in the fallback language
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return [{ lang: "en" }, { lang: "nl" }];
 }

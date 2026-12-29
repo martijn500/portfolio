@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageLayout from "@/components/layout/page-layout";
 import { i18n, type LangKey } from "@/lib/i18n";
-import { SITE_URL, OG_IMAGE_VERSION } from "@/lib/constants";
+import { SITE_URL, OG_IMAGE_VERSION, langPath } from "@/lib/constants";
 import buildJsonLdFor from "@/lib/seo";
 import CutLine from "@/components/common/cut-line";
 import Hero from "@/components/sections/hero";
@@ -25,16 +25,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t.seo.title,
     description: t.seo.description,
     alternates: {
-      canonical: `${SITE_URL}/${validLang}`,
+      canonical: `${SITE_URL}${langPath(validLang)}`,
       languages: {
-        nl: `${SITE_URL}/nl`,
-        en: `${SITE_URL}/en`,
+        nl: `${SITE_URL}${langPath("nl")}`,
+        en: `${SITE_URL}${langPath("en")}`,
+        "x-default": `${SITE_URL}${langPath("nl")}`,
       },
     },
     openGraph: {
       title: t.seo.title,
       description: t.seo.description,
-      url: `${SITE_URL}/${validLang}`,
+      url: `${SITE_URL}${langPath(validLang)}`,
       siteName: t.profile.name,
       locale: t.seo.locale,
       type: "website",

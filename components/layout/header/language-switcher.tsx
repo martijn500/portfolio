@@ -3,19 +3,13 @@ import React from "react";
 import { Languages } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/context/language-context";
+import { langPath } from "@/lib/constants";
 import type { LangKey } from "@/lib/i18n";
 
-function stripLangPrefix(pathname: string) {
-  return pathname.replace(/^\/(en|nl)(\/|$)/, "/");
-}
-
+// Keeps the visitor at the same section when switching language
 function buildLangUrl(lang: LangKey) {
-  if (typeof window === "undefined") {
-    return `/${lang}`;
-  }
-  const { origin, pathname, search, hash } = window.location;
-  const base = stripLangPrefix(pathname);
-  return `${origin}/${lang}${base}${search}${hash}`;
+  if (typeof window === "undefined") return langPath(lang);
+  return `${langPath(lang)}${window.location.search}${window.location.hash}`;
 }
 
 export function LanguageSwitcher() {

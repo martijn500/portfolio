@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import { useActiveSection } from "@/lib/hooks/use-active-section";
+import { langPath } from "@/lib/constants";
 import { useLanguage } from "@/lib/context/language-context";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
@@ -29,7 +30,7 @@ export default function Header() {
       <div className="hidden lg:flex items-center gap-1 -mr-3">
         <DesktopNav sections={sections} activeSection={activeSection} />
         <a
-          href={`/${otherLang}`}
+          href={langPath(otherLang)}
           lang={otherLang}
           hrefLang={otherLang}
           className="ml-3 border-l-2 border-dashed border-ink py-2.5 pl-6 pr-3 font-semibold decoration-3 underline-offset-8 hover:underline"

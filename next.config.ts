@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  // Dutch is served on "/" without a redirect; the old /nl address points there
+  async rewrites() {
+    return [{ source: "/", destination: "/nl" }];
+  },
+  async redirects() {
+    return [{ source: "/nl", destination: "/", permanent: true }];
+  },
   experimental: {
     optimizePackageImports: [
       "lucide-react",
